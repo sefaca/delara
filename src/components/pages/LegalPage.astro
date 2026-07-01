@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { type Locale } from '../../config/site';
+import { SEO } from '../../i18n/seo';
+import { LEGAL, type LegalKey } from '../../data/legal';
+
+interface Props {
+  lang: Locale;
+  page: LegalKey;
+}
+const { lang, page } = Astro.props;
+const doc = LEGAL[page][lang];
+const meta = SEO[page][lang];
+---
+
+<BaseLayout lang={lang} routeKey={page} title={meta.title} description={meta.description}>
+  <section class="bg-charcoal text-bone">
+    <div class="container-page py-14 lg:py-16">
+      <h1 class="font-display text-3xl font-semibold sm:text-4xl">{doc.title}</h1>
+      <p class="mt-2 text-sm text-bone/60">{doc.updated}</p>
+    </div>
+  </section>
+
+  <section class="bg-bone py-14 lg:py-20">
+    <div class="container-page max-w-3xl">
+      {
+        doc.sections.map((s) => (
+          <div class="mb-8">
+            <h2 class="font-display text-xl font-semibold text-ink">{s.h}</h2>
+            {s.body.map((p) => <p class="mt-3 leading-relaxed text-ink/80">{p}</p>)}
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

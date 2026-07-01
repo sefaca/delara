@@ -1,0 +1,132 @@
+---
+import { Image } from 'astro:assets';
+import { SITE, type Locale } from '../config/site';
+import { route, alternatePath, useTranslations, LANGUAGES } from '../i18n/ui';
+import logo from '../assets/brand/logo-original.jpeg';
+
+interface Props {
+  lang: Locale;
+  currentPath: string;
+}
+const { lang, currentPath } = Astro.props;
+const t = useTranslations(lang);
+const other: Locale = lang === 'es' ? 'en' : 'es';
+
+const links = [
+  { key: 'home' as const, label: t.nav.home },
+  { key: 'about' as const, label: t.nav.about },
+  { key: 'products' as const, label: t.nav.products },
+  { key: 'contact' as const, label: t.nav.contact },
+];
+
+const isActive = (href: string) => currentPath === href;
+const altHref = alternatePath(currentPath, lang, other);
+---
+
+<header class="sticky top-0 z-40 bg-charcoal/95 backdrop-blur supports-[backdrop-filter]:bg-charcoal/80 text-bone border-b border-white/10">
+  <nav class="container-page flex items-center justify-between gap-4 py-3" aria-label="Principal">
+    <a href={route('home', lang)} class="flex items-center shrink-0" aria-label={SITE.name}>
+      <Image src={logo} alt={SITE.name} width={150} height={106} class="h-12 w-auto" loading="eager" />
+    </a>
+
+    <!-- Desktop nav -->
+    <ul class="hidden lg:flex items-center gap-8 text-sm font-semibold uppercase tracking-wide">
+      {
+        links.map((l) => (
+          <li>
+            <a
+              href={route(l.key, lang)}
+              aria-current={isActive(route(l.key, lang)) ? 'page' : undefined}
+              class:list={[
+                'transition-colors hover:text-gold',
+                isActive(route(l.key, lang)) ? 'text-gold' : 'text-bone/90',
+              ]}
+            >
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="hidden lg:flex items-center gap-4">
+      <a
+        href={altHref}
+        class="text-xs font-semibold uppercase tracking-wider text-bone/70 hover:text-gold transition-colors"
+        hreflang={other}
+        aria-label={`${LANGUAGES[other]}`}
+      >
+        {other.toUpperCase()}
+      </a>
+      <a
+        href={route('contact', lang)}
+        class="rounded-full bg-brick px-5 py-2.5 text-sm font-bold text-bone shadow-sm transition-colors hover:bg-ember"
+      >
+        {t.nav.cta}
+      </a>
+    </div>
+
+    <!-- Mobile toggle -->
+    <button
+      type="button"
+      id="menu-toggle"
+      class="lg:hidden inline-flex items-center justify-center rounded-md p-2 text-bone hover:bg-white/10"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Menú"
+    >
+      <svg id="icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg id="icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-charcoal">
+    <ul class="container-page flex flex-col py-4 text-base font-semibold">
+      {
+        links.map((l) => (
+          <li>
+            <a
+              href={route(l.key, lang)}
+              aria-current={isActive(route(l.key, lang)) ? 'page' : undefined}
+              class:list={[
+                'block py-3 border-b border-white/5 transition-colors hover:text-gold',
+                isActive(route(l.key, lang)) ? 'text-gold' : 'text-bone/90',
+              ]}
+            >
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="flex items-center justify-between pt-4">
+        <a href={altHref} hreflang={other} class="text-sm uppercase tracking-wider text-bone/70 hover:text-gold">
+          {LANGUAGES[other]}
+        </a>
+        <a
+          href={route('contact', lang)}
+          class="rounded-full bg-brick px-5 py-2.5 text-sm font-bold text-bone hover:bg-ember"
+        >
+          {t.nav.cta}
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+  toggle?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(open));
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+  });
+</script>

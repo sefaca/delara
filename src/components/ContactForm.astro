@@ -1,0 +1,137 @@
+---
+import { SITE, type Locale } from '../config/site';
+import { route, useTranslations } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const f = t.contact.fields;
+const subject =
+  lang === 'es'
+    ? 'Nuevo mensaje desde delara-distribuciones.com'
+    : 'New message from delara-distribuciones.com';
+---
+
+<form id="contact-form" class="space-y-5" data-lang={lang}>
+  <input type="hidden" name="access_key" value={SITE.web3formsKey} />
+  <input type="hidden" name="subject" value={subject} />
+  <input type="hidden" name="from_name" value={SITE.name} />
+  <!-- Honeypot anti-spam -->
+  <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="name" class="block text-sm font-semibold text-ink">{f.name}</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        required
+        autocomplete="name"
+        class="mt-1.5 w-full rounded-lg border border-ink/15 bg-white px-4 py-2.5 text-ink outline-none transition focus:border-brick focus:ring-2 focus:ring-brick/20"
+      />
+    </div>
+    <div>
+      <label for="phone" class="block text-sm font-semibold text-ink">{f.phone}</label>
+      <input
+        id="phone"
+        name="phone"
+        type="tel"
+        autocomplete="tel"
+        class="mt-1.5 w-full rounded-lg border border-ink/15 bg-white px-4 py-2.5 text-ink outline-none transition focus:border-brick focus:ring-2 focus:ring-brick/20"
+      />
+    </div>
+  </div>
+
+  <div>
+    <label for="email" class="block text-sm font-semibold text-ink">{f.email}</label>
+    <input
+      id="email"
+      name="email"
+      type="email"
+      required
+      autocomplete="email"
+      class="mt-1.5 w-full rounded-lg border border-ink/15 bg-white px-4 py-2.5 text-ink outline-none transition focus:border-brick focus:ring-2 focus:ring-brick/20"
+    />
+  </div>
+
+  <div>
+    <label for="message" class="block text-sm font-semibold text-ink">{f.message}</label>
+    <textarea
+      id="message"
+      name="message"
+      rows="5"
+      required
+      class="mt-1.5 w-full rounded-lg border border-ink/15 bg-white px-4 py-2.5 text-ink outline-none transition focus:border-brick focus:ring-2 focus:ring-brick/20"
+    ></textarea>
+  </div>
+
+  <label class="flex items-start gap-3 text-sm text-ink/75">
+    <input type="checkbox" required class="mt-1 h-4 w-4 rounded border-ink/30 text-brick focus:ring-brick" />
+    <span>
+      {f.privacy}
+      <a href={route('privacy', lang)} class="font-semibold text-brick underline">{f.privacyLink}</a>.
+    </span>
+  </label>
+
+  <button
+    type="submit"
+    id="submit-btn"
+    class="w-full rounded-full bg-brick px-6 py-3 text-base font-bold text-bone shadow-sm transition-colors hover:bg-ember disabled:opacity-60 sm:w-auto"
+  >
+    {f.submit}
+  </button>
+
+  <p id="form-success" class="hidden rounded-lg bg-green-50 px-4 py-3 text-sm font-medium text-green-800">{f.success}</p>
+  <p id="form-error" class="hidden rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-800">{f.error}</p>
+</form>
+
+<script define:vars={{ sending: f.sending, submitLabel: f.submit }}>
+  const form = document.getElementById('contact-form');
+  const btn = document.getElementById('submit-btn');
+  const okMsg = document.getElementById('form-success');
+  const errMsg = document.getElementById('form-error');
+
+  // Prefill del mensaje si se llega desde una ficha de producto (?producto=...)
+  const params = new URLSearchParams(window.location.search);
+  const producto = params.get('producto');
+  const textarea = form?.querySelector('textarea[name="message"]');
+  if (producto && textarea && !textarea.value) {
+    const lang = form.getAttribute('data-lang');
+    textarea.value =
+      lang === 'es'
+        ? `Hola, me interesa el producto: ${producto}. ¿Podríais enviarme información y presupuesto?`
+        : `Hi, I'm interested in the product: ${producto}. Could you send me information and a quote?`;
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    okMsg?.classList.add('hidden');
+    errMsg?.classList.add('hidden');
+    btn.disabled = true;
+    btn.textContent = sending;
+
+    const data = Object.fromEntries(new FormData(form));
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const json = await res.json();
+      if (res.ok && json.success) {
+        form.reset();
+        okMsg?.classList.remove('hidden');
+      } else {
+        errMsg?.classList.remove('hidden');
+      }
+    } catch {
+      errMsg?.classList.remove('hidden');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = submitLabel;
+    }
+  });
+</script>

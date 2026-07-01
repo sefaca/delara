@@ -1,0 +1,116 @@
+---
+import '../styles/global.css';
+import { SITE, type Locale } from '../config/site';
+import { route, alternatePath, type RouteKey } from '../i18n/ui';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+
+interface Props {
+  lang: Locale;
+  routeKey: RouteKey;
+  title: string;
+  description: string;
+  /** Datos estructurados JSON-LD adicionales de la página (objeto o array). */
+  jsonLd?: object | object[];
+  /** Ruta de imagen OG absoluta o relativa a /public. */
+  ogImage?: string;
+}
+
+const { lang, routeKey, title, description, jsonLd, ogImage = '/og-image.png' } = Astro.props;
+
+const currentPath = route(routeKey, lang);
+const canonical = new URL(currentPath, SITE.domain).href;
+const esUrl = new URL(route(routeKey, 'es'), SITE.domain).href;
+const enUrl = new URL(route(routeKey, 'en'), SITE.domain).href;
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : new URL(ogImage, SITE.domain).href;
+
+const fullTitle =
+  routeKey === 'home' ? title : `${title} · ${SITE.name}`;
+
+// JSON-LD LocalBusiness global (presente en todas las páginas)
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'FoodEstablishment',
+  '@id': `${SITE.domain}/#business`,
+  name: SITE.name,
+  description: description,
+  url: SITE.domain,
+  telephone: SITE.phoneRaw,
+  email: SITE.email,
+  image: ogImageUrl,
+  priceRange: '€€',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: SITE.city,
+    addressRegion: SITE.region,
+    addressCountry: SITE.countryCode,
+  },
+  areaServed: SITE.serviceArea[lang],
+  sameAs: [SITE.social.facebook, SITE.social.instagram],
+};
+
+const structured = [localBusiness, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={esUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <meta name="theme-color" content="#17130f" />
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structured)} />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-bone"
+    >
+      {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
+    </a>
+    <Header lang={lang} currentPath={currentPath} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <WhatsAppButton lang={lang} />
+    <CookieBanner lang={lang} />
+  </body>
+</html>

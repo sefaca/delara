@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import { type Locale } from '../../config/site';
+import { route, useTranslations } from '../../i18n/ui';
+import heroImg from '../../assets/products/hero-carne.jpg';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="relative overflow-hidden bg-charcoal text-bone">
+  <div class="container-page grid items-center gap-10 py-16 lg:grid-cols-2 lg:py-24">
+    <div class="relative z-10">
+      <p class="inline-flex items-center gap-2 rounded-full border border-gold/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-gold">
+        {t.hero.eyebrow}
+      </p>
+      <h1 class="mt-6 font-display text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">
+        {t.hero.title}
+        <span class="block text-gold">{t.hero.titleAccent}</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-bone/80">{t.hero.subtitle}</p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a
+          href={route('products', lang)}
+          class="rounded-full bg-brick px-7 py-3.5 text-base font-bold text-bone shadow-lg transition-colors hover:bg-ember"
+        >
+          {t.hero.ctaPrimary}
+        </a>
+        <a
+          href={route('contact', lang)}
+          class="rounded-full border border-bone/30 px-7 py-3.5 text-base font-bold text-bone transition-colors hover:border-gold hover:text-gold"
+        >
+          {t.hero.ctaSecondary}
+        </a>
+      </div>
+    </div>
+
+    <div class="relative">
+      <div class="overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/10">
+        <Image
+          src={heroImg}
+          alt={lang === 'es'
+            ? 'Mostrador de carne argentina premium de Delara Distribuciones'
+            : 'Premium Argentine beef counter at Delara Distribuciones'}
+          width={900}
+          height={1200}
+          class="h-full w-full object-cover"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Guiño a las banderas española y argentina -->
+  <div class="h-1.5 w-full bg-gradient-to-r from-brick via-gold to-celeste"></div>
+</section>

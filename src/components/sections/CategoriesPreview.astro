@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import { type Locale } from '../../config/site';
+import { route, useTranslations } from '../../i18n/ui';
+import { CATEGORIES } from '../../data/products';
+import flatlay from '../../assets/products/cortes-flatlay.png';
+import entrana from '../../assets/products/corte-entrana-sello.png';
+import lomo from '../../assets/products/lomo-alto-steak.png';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const images = {
+  argentina: flatlay,
+  europa: entrana,
+  elaborados: lomo,
+};
+---
+
+<section class="bg-cream py-16 lg:py-24">
+  <div class="container-page">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="font-display text-3xl font-semibold text-ink sm:text-4xl">{t.categoriesHome.title}</h2>
+      <p class="mt-3 text-lg text-ink/70">{t.categoriesHome.subtitle}</p>
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {
+        CATEGORIES.map((cat) => (
+          <a
+            href={`${route('products', lang)}#${cat.id}`}
+            class="group relative flex flex-col overflow-hidden rounded-2xl bg-charcoal shadow-[var(--shadow-card)]"
+          >
+            <div class="aspect-[3/2] overflow-hidden">
+              <Image
+                src={images[cat.id]}
+                alt={cat.name[lang]}
+                width={640}
+                height={426}
+                class="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="flex flex-1 flex-col p-6 text-bone">
+              <h3 class="font-display text-2xl font-semibold text-gold">{cat.name[lang]}</h3>
+              <p class="mt-2 text-sm text-bone/75">{cat.tagline[lang]}</p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 text-center">
+      <a
+        href={route('products', lang)}
+        class="inline-flex items-center gap-2 rounded-full bg-brick px-7 py-3.5 text-base font-bold text-bone shadow-sm transition-colors hover:bg-ember"
+      >
+        {t.categoriesHome.cta}
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

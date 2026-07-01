@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import { type Locale } from '../config/site';
+import { route, useTranslations } from '../i18n/ui';
+import type { Product } from '../data/products';
+
+interface Props {
+  product: Product;
+  lang: Locale;
+}
+const { product, lang } = Astro.props;
+const t = useTranslations(lang);
+const contactHref = `${route('contact', lang)}?producto=${encodeURIComponent(product.name[lang])}`;
+---
+
+<article class="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)] ring-1 ring-ink/5 transition-transform duration-300 hover:-translate-y-1">
+  {
+    product.image ? (
+      <div class="aspect-[4/3] overflow-hidden bg-charcoal">
+        <Image
+          src={product.image}
+          alt={product.name[lang]}
+          width={640}
+          height={480}
+          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      </div>
+    ) : (
+      <div class="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-charcoal to-ink p-6 text-center">
+        <span class="font-display text-2xl font-semibold text-bone/90">{product.name[lang]}</span>
+      </div>
+    )
+  }
+
+  <div class="flex flex-1 flex-col p-5">
+    <div class="flex items-start justify-between gap-3">
+      <h3 class="font-display text-lg font-semibold leading-tight text-ink">{product.name[lang]}</h3>
+      {
+        product.origin && (
+          <span class="shrink-0 rounded-full bg-cream px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-burgundy">
+            {product.origin[lang]}
+          </span>
+        )
+      }
+    </div>
+
+    <p class="mt-2 text-sm leading-relaxed text-ink/70">{product.description[lang]}</p>
+
+    {
+      product.cooking && (
+        <p class="mt-3 text-xs text-ink/55">
+          <span class="font-semibold text-ember">{t.products.cookingLabel}:</span> {product.cooking[lang]}
+        </p>
+      )
+    }
+
+    <a
+      href={contactHref}
+      class="mt-4 inline-flex items-center gap-1 self-start text-sm font-bold text-brick transition-colors hover:text-ember"
+    >
+      {t.products.quoteCta}
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </a>
+  </div>
+</article>

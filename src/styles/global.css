@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+/* ── Design tokens ─────────────────────────────────────────────────
+   Paleta premium inspirada en la marca Delara: carbón cálido, crema,
+   borgoña (carne), dorado y guiños a las banderas española y argentina. */
+@theme {
+  --color-ink: #17130f;
+  --color-charcoal: #2b292a; /* = fondo del logo, para integrarlo sin costuras */
+  --color-graphite: #3a332c;
+
+  --color-bone: #f7f2e9;
+  --color-cream: #efe7d8;
+  --color-sand: #e2d6c0;
+
+  --color-burgundy: #6d1420;
+  --color-brick: #a3232c;
+  --color-ember: #c8482f;
+
+  --color-gold: #c8a24b;
+  --color-gold-soft: #dcc07f;
+
+  --color-celeste: #74acd6; /* guiño bandera argentina */
+
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+
+  --shadow-card: 0 10px 40px -12px rgba(23, 19, 15, 0.25);
+}
+
+/* ── Base ──────────────────────────────────────────────────────────*/
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bone);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Respeta usuarios que prefieren menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ── Utilidades de composición ────────────────────────────────────*/
+@utility container-page {
+  width: 100%;
+  max-width: 80rem; /* 1280px */
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+/* Foco accesible visible y coherente en toda la web */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 2px;
+}

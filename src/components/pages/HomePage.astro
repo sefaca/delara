@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, type Locale } from '../../config/site';
+import { SEO } from '../../i18n/seo';
+import Hero from '../sections/Hero.astro';
+import Values from '../sections/Values.astro';
+import CategoriesPreview from '../sections/CategoriesPreview.astro';
+import DeliveryBand from '../sections/DeliveryBand.astro';
+import Horeca from '../sections/Horeca.astro';
+import CtaBanner from '../sections/CtaBanner.astro';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const meta = SEO.home[lang];
+
+// JSON-LD Organization (complementa el FoodEstablishment del BaseLayout)
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  url: SITE.domain,
+  logo: `${SITE.domain}/favicon.jpg`,
+  sameAs: [SITE.social.facebook, SITE.social.instagram],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: SITE.phoneRaw,
+    contactType: 'sales',
+    email: SITE.email,
+    areaServed: 'ES',
+    availableLanguage: ['es', 'en'],
+  },
+};
+---
+
+<BaseLayout lang={lang} routeKey="home" title={meta.title} description={meta.description} jsonLd={organization}>
+  <Hero lang={lang} />
+  <Values lang={lang} />
+  <CategoriesPreview lang={lang} />
+  <DeliveryBand lang={lang} />
+  <Horeca lang={lang} />
+  <CtaBanner lang={lang} />
+</BaseLayout>

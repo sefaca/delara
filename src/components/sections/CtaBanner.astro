@@ -1,0 +1,36 @@
+---
+import { SITE, type Locale } from '../../config/site';
+import { route, useTranslations } from '../../i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const title = lang === 'es' ? '¿Listo para probar la mejor carne argentina?' : 'Ready to taste the best Argentine beef?';
+const text =
+  lang === 'es'
+    ? 'Cuéntanos qué necesitas y te preparamos un presupuesto a medida. Restaurantes, caterings y particulares.'
+    : 'Tell us what you need and we’ll prepare a tailored quote. Restaurants, caterers and private clients.';
+---
+
+<section class="bg-ink text-bone">
+  <div class="container-page py-16 text-center lg:py-20">
+    <h2 class="mx-auto max-w-2xl font-display text-3xl font-semibold sm:text-4xl">{title}</h2>
+    <p class="mx-auto mt-4 max-w-xl text-lg text-bone/75">{text}</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <a
+        href={route('contact', lang)}
+        class="rounded-full bg-brick px-8 py-3.5 text-base font-bold text-bone shadow-lg transition-colors hover:bg-ember"
+      >
+        {t.nav.cta}
+      </a>
+      <a
+        href={`tel:${SITE.phoneRaw}`}
+        class="rounded-full border border-bone/30 px-8 py-3.5 text-base font-bold text-bone transition-colors hover:border-gold hover:text-gold"
+      >
+        {SITE.phone}
+      </a>
+    </div>
+  </div>
+</section>

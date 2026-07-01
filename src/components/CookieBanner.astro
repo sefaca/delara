@@ -1,0 +1,47 @@
+---
+import { type Locale } from '../config/site';
+import { route, useTranslations } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div
+  id="cookie-banner"
+  class="fixed inset-x-3 bottom-3 z-50 hidden rounded-xl border border-white/10 bg-charcoal text-bone shadow-2xl sm:inset-x-auto sm:right-4 sm:max-w-md"
+  role="dialog"
+  aria-live="polite"
+  aria-label="Cookies"
+>
+  <div class="p-5">
+    <p class="text-sm text-bone/85">
+      {t.cookies.text}
+      <a href={route('cookies', lang)} class="ml-1 font-semibold text-gold underline">{t.cookies.more}</a>
+    </p>
+    <div class="mt-4 flex gap-3">
+      <button id="cookie-accept" class="rounded-full bg-brick px-4 py-2 text-sm font-bold text-bone hover:bg-ember">
+        {t.cookies.accept}
+      </button>
+      <button id="cookie-reject" class="rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-bone/80 hover:bg-white/10">
+        {t.cookies.reject}
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const KEY = 'delara-cookie-consent';
+  const banner = document.getElementById('cookie-banner');
+  if (banner && !localStorage.getItem(KEY)) {
+    banner.classList.remove('hidden');
+  }
+  const close = (value: string) => {
+    localStorage.setItem(KEY, value);
+    banner?.classList.add('hidden');
+  };
+  document.getElementById('cookie-accept')?.addEventListener('click', () => close('accepted'));
+  document.getElementById('cookie-reject')?.addEventListener('click', () => close('rejected'));
+</script>
