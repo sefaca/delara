@@ -5,7 +5,8 @@
 export const SITE = {
   name: 'Delara Distribuciones',
   shortName: 'Delara',
-  domain: 'https://delara-distribuciones.com',
+  // Origen del sitio (sin base). Para producción: 'https://delara-distribuciones.com'.
+  domain: 'https://sefaca.github.io',
   tagline: {
     es: 'Auténtico sabor argentino, calidad sin límites.',
     en: 'Authentic Argentine flavour, quality without limits.',

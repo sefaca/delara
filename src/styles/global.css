@@ -30,9 +30,12 @@
 /* ── Base ──────────────────────────────────────────────────────────*/
 html {
   scroll-behavior: smooth;
+  /* Evita cualquier scroll horizontal accidental (sin romper position: sticky) */
+  overflow-x: clip;
 }
 
 body {
+  overflow-x: clip;
   background-color: var(--color-bone);
   color: var(--color-ink);
   font-family: var(--font-sans);

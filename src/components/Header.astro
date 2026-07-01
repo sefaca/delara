@@ -1,14 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 import { SITE, type Locale } from '../config/site';
-import { route, alternatePath, useTranslations, LANGUAGES } from '../i18n/ui';
-import logo from '../assets/brand/logo-original.jpeg';
+import { route, useTranslations, LANGUAGES, type RouteKey } from '../i18n/ui';
+import logo from '../assets/brand/logo-mark-white.png';
 
 interface Props {
   lang: Locale;
   currentPath: string;
+  routeKey: RouteKey;
 }
-const { lang, currentPath } = Astro.props;
+const { lang, currentPath, routeKey } = Astro.props;
 const t = useTranslations(lang);
 const other: Locale = lang === 'es' ? 'en' : 'es';
 
@@ -20,13 +21,16 @@ const links = [
 ];
 
 const isActive = (href: string) => currentPath === href;
-const altHref = alternatePath(currentPath, lang, other);
+const altHref = route(routeKey, other);
 ---
 
-<header class="sticky top-0 z-40 bg-charcoal/95 backdrop-blur supports-[backdrop-filter]:bg-charcoal/80 text-bone border-b border-white/10">
+<header
+  id="site-header"
+  class="sticky top-0 z-40 border-b border-white/10 bg-charcoal/95 text-bone backdrop-blur transition-transform duration-300 will-change-transform supports-[backdrop-filter]:bg-charcoal/80"
+>
   <nav class="container-page flex items-center justify-between gap-4 py-3" aria-label="Principal">
     <a href={route('home', lang)} class="flex items-center shrink-0" aria-label={SITE.name}>
-      <Image src={logo} alt={SITE.name} width={150} height={106} class="h-12 w-auto" loading="eager" />
+      <Image src={logo} alt={SITE.name} width={221} height={100} class="h-9 w-auto sm:h-11" loading="eager" />
     </a>
 
     <!-- Desktop nav -->

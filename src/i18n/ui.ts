@@ -34,18 +34,16 @@ export const ROUTES: Record<RouteKey, Record<Locale, string>> = {
   accessibility: { es: '/accesibilidad/', en: '/en/accessibility/' },
 };
 
-/** Devuelve el path localizado de una página. */
-export function route(key: RouteKey, lang: Locale): string {
-  return ROUTES[key][lang];
+/** Prefija el `base` de despliegue (p. ej. /delara/) a una ruta absoluta del sitio. */
+export function withBase(path: string): string {
+  const base = import.meta.env.BASE_URL; // '/delara/' en Pages, '/' en local sin base
+  const b = base.endsWith('/') ? base.slice(0, -1) : base;
+  return (b + path).replace(/\/{2,}/g, '/');
 }
 
-/** Dado un path actual, devuelve el path equivalente en el otro idioma (para hreflang/selector). */
-export function alternatePath(currentPath: string, from: Locale, to: Locale): string {
-  const normalized = currentPath.endsWith('/') ? currentPath : currentPath + '/';
-  for (const key of Object.keys(ROUTES) as RouteKey[]) {
-    if (ROUTES[key][from] === normalized) return ROUTES[key][to];
-  }
-  return to === 'es' ? '/' : '/en/';
+/** Devuelve el path localizado de una página, ya con el `base` aplicado (listo para href). */
+export function route(key: RouteKey, lang: Locale): string {
+  return withBase(ROUTES[key][lang]);
 }
 
 export const ui = {
@@ -146,8 +144,6 @@ export const ui = {
       contact: 'Contacto',
       follow: 'Síguenos',
       rights: 'Todos los derechos reservados.',
-      funding:
-        'Financiado por la Unión Europea — NextGenerationEU. Plan de Recuperación, Transformación y Resiliencia.',
     },
     cookies: {
       text: 'Usamos cookies propias y de terceros para mejorar tu experiencia. Puedes aceptarlas o consultar nuestra política.',
@@ -255,8 +251,6 @@ export const ui = {
       contact: 'Contact',
       follow: 'Follow us',
       rights: 'All rights reserved.',
-      funding:
-        'Funded by the European Union — NextGenerationEU. Recovery, Transformation and Resilience Plan.',
     },
     cookies: {
       text: 'We use our own and third-party cookies to improve your experience. You can accept them or read our policy.',

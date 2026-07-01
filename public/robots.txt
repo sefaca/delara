@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://delara-distribuciones.com/sitemap-index.xml
+Sitemap: https://sefaca.github.io/delara/sitemap-index.xml

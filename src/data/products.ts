@@ -11,6 +11,26 @@ import type { Locale } from '../config/site';
 
 import lomoAltoSteak from '../assets/products/lomo-alto-steak.png';
 import corteEntrana from '../assets/products/corte-entrana-sello.png';
+// Fotos de stock (Pexels · licencia libre uso comercial). Sustituibles por fotos reales.
+import imgSteakA from '../assets/products/stock/steak-a.jpg';
+import imgSteakB from '../assets/products/stock/steak-b.jpg';
+import imgSteakC from '../assets/products/stock/steak-c.jpg';
+import imgSteakD from '../assets/products/stock/steak-d.jpg';
+import imgSteakE from '../assets/products/stock/steak-e.jpg';
+import imgFillet from '../assets/products/stock/fillet-a.jpg';
+import imgPicanhaA from '../assets/products/stock/picanha-a.jpg';
+import imgPicanhaB from '../assets/products/stock/picanha-b.jpg';
+import imgChorizo from '../assets/products/stock/chorizo-a.jpg';
+import imgMorcilla from '../assets/products/stock/morcilla-a.jpg';
+import imgTboneA from '../assets/products/stock/tbone-a.jpg';
+import imgTboneB from '../assets/products/stock/tbone-b.jpg';
+import imgTomahawk from '../assets/products/stock/tomahawk.jpg';
+import imgMince from '../assets/products/stock/mince.jpg';
+import imgPatty from '../assets/products/stock/patty.jpg';
+import imgLamb from '../assets/products/stock/lamb-b.jpg';
+import imgEmpanadas from '../assets/products/stock/empanadas-a.jpg';
+import imgCorn from '../assets/products/stock/corn.jpg';
+import imgWine from '../assets/products/stock/wine-a.jpg';
 
 export type CategoryId = 'argentina' | 'europa' | 'elaborados';
 
@@ -76,6 +96,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'lomo-bajo-novillo',
     category: 'argentina',
+    image: imgSteakD,
     name: { es: 'Lomo bajo de novillo argentino', en: 'Argentine steer sirloin (Lomo Bajo)' },
     origin: { es: 'Argentina', en: 'Argentina' },
     description: {
@@ -87,6 +108,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'solomillo-argentino',
     category: 'argentina',
+    image: imgSteakC,
     name: { es: 'Solomillo argentino', en: 'Argentine tenderloin' },
     origin: { es: 'Argentina', en: 'Argentina' },
     description: {
@@ -98,6 +120,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'cuadril-argentino',
     category: 'argentina',
+    image: imgSteakB,
     name: { es: 'Cuadril argentino', en: 'Argentine rump (Cuadril)' },
     origin: { es: 'Argentina', en: 'Argentina' },
     description: {
@@ -109,6 +132,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'colita-de-cuadril',
     category: 'argentina',
+    image: imgPicanhaA,
     name: { es: 'Colita de cuadril argentina', en: 'Argentine tri-tip (Colita de Cuadril)' },
     origin: { es: 'Argentina', en: 'Argentina' },
     description: {
@@ -120,6 +144,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'chorizo-criollo',
     category: 'argentina',
+    image: imgChorizo,
     name: { es: 'Chorizo criollo', en: 'Creole chorizo (Chorizo Criollo)' },
     origin: { es: 'Argentina', en: 'Argentina' },
     description: {
@@ -131,6 +156,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'morcilla-criolla',
     category: 'argentina',
+    image: imgMorcilla,
     name: { es: 'Morcilla criolla', en: 'Creole blood sausage (Morcilla Criolla)' },
     origin: { es: 'Argentina', en: 'Argentina' },
     description: {
@@ -144,6 +170,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'lomo-bajo-buey',
     category: 'europa',
+    image: imgSteakE,
     name: { es: 'Lomo bajo de buey', en: 'Ox striploin (Lomo Bajo)' },
     origin: { es: 'Alemania, Holanda', en: 'Germany, Netherlands' },
     description: {
@@ -154,6 +181,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'lomo-alto-buey',
     category: 'europa',
+    image: imgSteakA,
     name: { es: 'Lomo alto de buey', en: 'Ox ribeye (Lomo Alto)' },
     origin: { es: 'Alemania, Holanda', en: 'Germany, Netherlands' },
     description: {
@@ -164,6 +192,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'solomillo-buey',
     category: 'europa',
+    image: imgFillet,
     name: { es: 'Solomillo de buey', en: 'Ox tenderloin' },
     origin: { es: 'Holanda, Francia, Polonia', en: 'Netherlands, France, Poland' },
     description: {
@@ -187,6 +216,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'redondo-angus',
     category: 'europa',
+    image: imgPicanhaB,
     name: { es: 'Redondo Angus', en: 'Angus eye of round' },
     origin: { es: 'Angus', en: 'Angus' },
     description: {
@@ -197,6 +227,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'lomo-centro-aguja-australia',
     category: 'europa',
+    image: imgTboneB,
     name: { es: 'Lomo centro / aguja de Australia', en: 'Australian chuck / centre cut' },
     origin: { es: 'Australia', en: 'Australia' },
     description: {
@@ -207,6 +238,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'hamburguesa-vacuno',
     category: 'europa',
+    image: imgPatty,
     name: { es: 'Hamburguesa 100% vacuno', en: '100% beef burger' },
     description: {
       es: 'Hamburguesa elaborada con 100% carne de vacuno, jugosa y de sabor limpio.',
@@ -216,6 +248,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'carne-picada',
     category: 'europa',
+    image: imgMince,
     name: { es: 'Carne picada', en: 'Minced beef' },
     description: {
       es: 'Carne picada de vacuno, base para hamburguesas caseras, albóndigas, boloñesas y rellenos.',
@@ -225,6 +258,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'piernas-cordero-recental',
     category: 'europa',
+    image: imgLamb,
     name: { es: 'Piernas de cordero recental', en: 'Milk-fed lamb legs' },
     description: {
       es: 'Piernas de cordero recental, tiernas y de sabor suave, perfectas para asar.',
@@ -236,6 +270,7 @@ export const PRODUCTS: Product[] = [
     slug: 'tomahawk',
     category: 'europa',
     featured: true,
+    image: imgTomahawk,
     name: { es: 'Tomahawk', en: 'Tomahawk' },
     description: {
       es: 'Espectacular chuletón con el hueso largo del costillar. Una pieza de gran formato para compartir.',
@@ -246,6 +281,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 't-bone',
     category: 'europa',
+    image: imgTboneA,
     name: { es: 'T-bone', en: 'T-bone' },
     description: {
       es: 'Corte con el característico hueso en forma de T que une lomo bajo y solomillo en una sola pieza.',
@@ -258,6 +294,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'empanadas-argentinas',
     category: 'elaborados',
+    image: imgEmpanadas,
     name: { es: 'Empanadas argentinas', en: 'Argentine empanadas' },
     description: {
       es: 'Empanadas argentinas en varios rellenos: carne; jamón y queso; y cebolla y queso.',
@@ -268,6 +305,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'humita',
     category: 'elaborados',
+    image: imgCorn,
     name: { es: 'Humita', en: 'Humita' },
     description: {
       es: 'Preparación tradicional a base de maíz, cremosa y de sabor dulce, típica de la cocina argentina.',
@@ -277,6 +315,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'vinos-mendocinos',
     category: 'elaborados',
+    image: imgWine,
     name: { es: 'Vinos mendocinos', en: 'Mendoza wines' },
     origin: { es: 'Bodegas Bianchi — Mendoza', en: 'Bodegas Bianchi — Mendoza' },
     description: {

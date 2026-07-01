@@ -3,26 +3,41 @@ import { Image } from 'astro:assets';
 import { type Locale } from '../../config/site';
 import { route, useTranslations } from '../../i18n/ui';
 import heroImg from '../../assets/products/hero-carne.jpg';
+import flatlay from '../../assets/products/cortes-flatlay.png';
 
 interface Props {
   lang: Locale;
 }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const es = lang === 'es';
+
+const trust = [
+  es ? 'Importación directa' : 'Direct import',
+  es ? 'Entrega en 24 h' : 'Delivery in 24h',
+  es ? 'Restaurantes y particulares' : 'Restaurants & individuals',
+];
 ---
 
-<section class="relative overflow-hidden bg-charcoal text-bone">
-  <div class="container-page grid items-center gap-10 py-16 lg:grid-cols-2 lg:py-24">
+<section class="relative isolate overflow-hidden bg-charcoal text-bone">
+  <!-- Fondo con textura sutil para dar profundidad -->
+  <Image src={flatlay} alt="" aria-hidden="true" width={1280} height={853} class="absolute inset-0 -z-10 h-full w-full object-cover opacity-[0.06]" />
+  <div class="absolute inset-0 -z-10 bg-[radial-gradient(120%_120%_at_15%_0%,rgba(163,35,44,0.18),transparent_55%)]"></div>
+
+  <div class="container-page grid items-center gap-10 py-12 lg:grid-cols-2 lg:gap-14 lg:py-16">
+    <!-- Texto -->
     <div class="relative z-10">
       <p class="inline-flex items-center gap-2 rounded-full border border-gold/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-gold">
+        <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>
         {t.hero.eyebrow}
       </p>
-      <h1 class="mt-6 font-display text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">
+      <h1 class="mt-6 font-display text-4xl font-semibold leading-[1.04] sm:text-5xl lg:text-[3.4rem]">
         {t.hero.title}
         <span class="block text-gold">{t.hero.titleAccent}</span>
       </h1>
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-bone/80">{t.hero.subtitle}</p>
-      <div class="mt-8 flex flex-wrap gap-4">
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-bone/80 lg:text-lg">{t.hero.subtitle}</p>
+
+      <div class="mt-7 flex flex-wrap gap-3">
         <a
           href={route('products', lang)}
           class="rounded-full bg-brick px-7 py-3.5 text-base font-bold text-bone shadow-lg transition-colors hover:bg-ember"
@@ -36,13 +51,28 @@ const t = useTranslations(lang);
           {t.hero.ctaSecondary}
         </a>
       </div>
+
+      <!-- Fila de confianza -->
+      <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-bone/70">
+        {
+          trust.map((item) => (
+            <li class="inline-flex items-center gap-2">
+              <svg class="h-4 w-4 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5" />
+              </svg>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
     </div>
 
+    <!-- Imagen con altura controlada + badge -->
     <div class="relative">
-      <div class="overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/10">
+      <div class="relative h-[340px] overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/10 sm:h-[440px] lg:h-[520px]">
         <Image
           src={heroImg}
-          alt={lang === 'es'
+          alt={es
             ? 'Mostrador de carne argentina premium de Delara Distribuciones'
             : 'Premium Argentine beef counter at Delara Distribuciones'}
           width={900}
@@ -51,6 +81,7 @@ const t = useTranslations(lang);
           loading="eager"
           fetchpriority="high"
         />
+        <div class="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent"></div>
       </div>
     </div>
   </div>

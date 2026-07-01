@@ -3,9 +3,11 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// Cambia `site` por el dominio definitivo antes de desplegar.
+// Deploy en GitHub Pages: el sitio vive en https://sefaca.github.io/delara/
+// Para el dominio definitivo, poner site: 'https://delara-distribuciones.com' y base: '/'.
 export default defineConfig({
-  site: 'https://delara-distribuciones.com',
+  site: 'https://sefaca.github.io',
+  base: '/delara',
   trailingSlash: 'ignore',
   i18n: {
     defaultLocale: 'es',

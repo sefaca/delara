@@ -56,12 +56,23 @@ Meta únicos por página, Open Graph/Twitter, `sitemap.xml`, `robots.txt`, `href
 imágenes optimizadas (WebP/AVIF) y datos estructurados JSON-LD
 (`FoodEstablishment`, `Organization`, `Product`/`ItemList`, `BreadcrumbList`).
 
+## Despliegue
+
+Preview en **GitHub Pages**: `https://sefaca.github.io/delara/` (deploy automático vía
+`.github/workflows/deploy.yml` en cada push a `main`).
+
+> En local, con `base: '/delara'`, el sitio se sirve en `http://localhost:4321/delara/`.
+
+### Para el dominio definitivo (delara-distribuciones.com)
+
+1. En `astro.config.mjs`: `site: 'https://delara-distribuciones.com'` y `base: '/'`.
+2. En `src/config/site.ts`: `domain: 'https://delara-distribuciones.com'`.
+3. Actualizar `public/robots.txt` (URL del sitemap).
+
 ## Pendiente antes de publicar
 
 - Rellenar `PUBLIC_WEB3FORMS_KEY` en `.env` con el email de destino real.
 - Completar datos registrales (razón social, CIF, dirección) en `src/data/legal.ts` y `src/config/site.ts`.
-- Ajustar `site` en `astro.config.mjs` al dominio definitivo.
-- Desplegar en Vercel o Netlify (build: `npm run build`, output: `dist`).
 
 ## Créditos
 

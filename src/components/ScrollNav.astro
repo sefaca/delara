@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import { SITE, type Locale } from '../config/site';
+import { route, useTranslations } from '../i18n/ui';
+import logo from '../assets/brand/logo-mark-white.png';
+
+interface Props {
+  lang: Locale;
+  currentPath: string;
+}
+const { lang, currentPath } = Astro.props;
+const t = useTranslations(lang);
+
+const links = [
+  { key: 'home' as const, label: t.nav.home, icon: 'M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10' },
+  {
+    key: 'about' as const,
+    label: t.nav.about,
+    icon: 'M16 19v-1a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v1M10 8a3 3 0 1 0 0-.001M20 19v-1a4 4 0 0 0-3-3.85',
+  },
+  { key: 'products' as const, label: t.nav.products, icon: 'M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z' },
+  { key: 'contact' as const, label: t.nav.contact, icon: 'M4 6h16v12H4zM4 7l8 6 8-6' },
+];
+const isActive = (href: string) => currentPath === href;
+---
+
+<!-- Mini-logo flotante: aparece cuando el header se oculta al bajar -->
+<a
+  id="mini-logo"
+  href={route('home', lang)}
+  aria-label={SITE.name}
+  class="pointer-events-none fixed left-3 top-3 z-40 flex origin-left -translate-y-3 items-center rounded-xl border border-white/10 bg-charcoal/95 px-3 py-2 opacity-0 shadow-lg backdrop-blur transition-all duration-300"
+>
+  <Image src={logo} alt={SITE.name} width={150} height={68} class="h-7 w-auto" />
+</a>
+
+<!-- Navegación lateral: aparece al hacer scroll hacia abajo -->
+<nav
+  id="side-dock"
+  aria-label={lang === 'es' ? 'Navegación lateral' : 'Side navigation'}
+  class="pointer-events-none fixed right-2 top-1/2 z-30 flex -translate-y-1/2 flex-col items-center gap-0.5 rounded-full border border-white/10 bg-charcoal/90 p-1.5 opacity-0 shadow-xl backdrop-blur transition-opacity duration-300 sm:right-3"
+>
+  {
+    links.map((l) => (
+      <a
+        href={route(l.key, lang)}
+        aria-label={l.label}
+        aria-current={isActive(route(l.key, lang)) ? 'page' : undefined}
+        class:list={[
+          'group relative flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-white/10',
+          isActive(route(l.key, lang)) ? 'text-gold' : 'text-bone/80',
+        ]}
+      >
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d={l.icon} />
+        </svg>
+        <span class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-ink px-2.5 py-1 text-xs font-semibold text-bone opacity-0 shadow transition-opacity group-hover:opacity-100">
+          {l.label}
+        </span>
+      </a>
+    ))
+  }
+
+  <a
+    href={route('contact', lang)}
+    aria-label={t.nav.cta}
+    class="group relative mt-0.5 flex h-9 w-9 items-center justify-center rounded-full bg-brick text-bone transition-colors hover:bg-ember"
+  >
+    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+    </svg>
+    <span class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-ink px-2.5 py-1 text-xs font-semibold text-bone opacity-0 shadow transition-opacity group-hover:opacity-100">
+      {t.nav.cta}
+    </span>
+  </a>
+</nav>
+
+<script>
+  const header = document.getElementById('site-header');
+  const chip = document.getElementById('mini-logo');
+  const dock = document.getElementById('side-dock');
+
+  const show = (el: HTMLElement | null) => {
+    el?.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-3');
+    el?.classList.add('opacity-100', 'pointer-events-auto');
+  };
+  const hide = (el: HTMLElement | null, extra?: string) => {
+    el?.classList.add('opacity-0', 'pointer-events-none');
+    if (extra) el?.classList.add(extra);
+    el?.classList.remove('opacity-100', 'pointer-events-auto');
+  };
+
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  const update = () => {
+    const y = window.scrollY;
+    const goingDown = y > lastY && y > 120;
+    const scrolled = y > 300;
+
+    // Header: se oculta al bajar, reaparece al subir
+    if (goingDown) header?.classList.add('-translate-y-full');
+    else header?.classList.remove('-translate-y-full');
+
+    // Dock lateral: visible mientras se ha hecho scroll
+    if (scrolled) show(dock);
+    else hide(dock);
+
+    // Mini-logo: visible cuando el header está oculto
+    if (scrolled && goingDown) show(chip);
+    else hide(chip, '-translate-y-3');
+
+    lastY = y;
+    ticking = false;
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        window.requestAnimationFrame(update);
+        ticking = true;
+      }
+    },
+    { passive: true },
+  );
+</script>

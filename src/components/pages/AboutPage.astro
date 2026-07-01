@@ -7,7 +7,9 @@ import { route, useTranslations } from '../../i18n/ui';
 import DeliveryBand from '../sections/DeliveryBand.astro';
 import CtaBanner from '../sections/CtaBanner.astro';
 import angusBull from '../../assets/products/angus-bull.png';
-import angusSeal from '../../assets/certs/sello-angus-argentina.png';
+import butcher from '../../assets/products/hero-carne.jpg';
+import flatlay from '../../assets/products/cortes-flatlay.png';
+import angusSeal from '../../assets/certs/angus-seal.png';
 import argentineBeef from '../../assets/certs/argentine-beef-quickfood.png';
 
 interface Props {
@@ -16,53 +18,172 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const meta = SEO.about[lang];
+const es = lang === 'es';
+
+const trust = [
+  {
+    icon: 'M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z',
+    title: es ? 'Entrega en menos de 24 h' : 'Delivery in under 24h',
+    text: es ? 'En Sevilla y alrededores' : 'In Seville and surroundings',
+  },
+  {
+    icon: 'M3 7l9-4 9 4-9 4-9-4zm0 5l9 4 9-4m-18 5l9 4 9-4',
+    title: es ? 'Origen Argentina y Europa' : 'From Argentina & Europe',
+    text: es ? 'Cortes seleccionados en origen' : 'Cuts selected at source',
+  },
+  {
+    icon: 'M9 12l2 2 4-4m5.6 2A9 9 0 1112 3a9 9 0 018.6 9z',
+    title: es ? 'Calidad certificada' : 'Certified quality',
+    text: es ? 'Sellos Angus y Argentine Beef' : 'Angus & Argentine Beef seals',
+  },
+];
+
+const certs = [
+  {
+    img: angusSeal,
+    w: 134,
+    h: 190,
+    name: 'Carne Angus Argentina',
+    desc: es
+      ? 'Raza certificada y controlada por la Asociación Argentina de Angus. Garantía de terneza, marmoleo y sabor en cada corte.'
+      : 'Certified breed controlled by the Argentine Angus Association. A guarantee of tenderness, marbling and flavour in every cut.',
+  },
+  {
+    img: argentineBeef,
+    w: 252,
+    h: 334,
+    name: 'Argentine Beef',
+    desc: es
+      ? 'Programa de calidad de la carne argentina de exportación: más sana, más sabrosa y más segura, del pastizal pampeano a tu mesa.'
+      : 'Quality program for Argentine export beef: healthier, tastier and safer, from the Pampas grasslands to your table.',
+  },
+];
 ---
 
 <BaseLayout lang={lang} routeKey="about" title={meta.title} description={meta.description}>
-  <!-- Intro -->
-  <section class="bg-charcoal text-bone">
+  <!-- Hero -->
+  <section class="relative isolate overflow-hidden bg-charcoal text-bone">
     <div class="container-page grid items-center gap-10 py-16 lg:grid-cols-2 lg:py-24">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-widest text-gold">{t.about.eyebrow}</p>
-        <h1 class="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">{t.about.title}</h1>
-        <p class="mt-6 text-lg leading-relaxed text-bone/85">{t.about.lead}</p>
+        <p class="inline-flex items-center gap-2 rounded-full border border-gold/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-gold">
+          {t.about.eyebrow}
+        </p>
+        <h1 class="mt-6 font-display text-4xl font-semibold leading-tight sm:text-5xl">{t.about.title}</h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-bone/85">{t.about.lead}</p>
       </div>
-      <div class="overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/10">
-        <Image
-          src={angusBull}
-          alt={lang === 'es' ? 'Toro Angus, origen de la carne argentina' : 'Angus bull, the origin of Argentine beef'}
-          width={800}
-          height={606}
-          class="h-full w-full object-cover"
-        />
+      <div class="relative">
+        <div class="overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/10">
+          <Image
+            src={angusBull}
+            alt={es ? 'Toro Angus, origen de la carne argentina' : 'Angus bull, the origin of Argentine beef'}
+            width={800}
+            height={606}
+            class="h-full w-full object-cover"
+          />
+        </div>
       </div>
     </div>
     <div class="h-1.5 w-full bg-gradient-to-r from-brick via-gold to-celeste"></div>
   </section>
 
-  <!-- Cuerpo -->
+  <!-- Barra de confianza -->
+  <section class="bg-bone">
+    <div class="container-page grid gap-6 py-12 sm:grid-cols-3">
+      {
+        trust.map((item) => (
+          <div class="flex items-start gap-4 rounded-2xl bg-white p-6 shadow-[var(--shadow-card)] ring-1 ring-ink/5">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-burgundy/10 text-burgundy">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d={item.icon} />
+              </svg>
+            </div>
+            <div>
+              <p class="font-display text-lg font-semibold text-ink">{item.title}</p>
+              <p class="mt-1 text-sm text-ink/60">{item.text}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Historia editorial -->
   <section class="bg-bone py-16 lg:py-24">
-    <div class="container-page grid gap-12 lg:grid-cols-3">
-      <div class="prose-none lg:col-span-2">
-        {t.about.body.map((p) => <p class="mb-5 text-lg leading-relaxed text-ink/80">{p}</p>)}
-      </div>
-      <aside class="rounded-2xl bg-white p-8 shadow-[var(--shadow-card)] ring-1 ring-ink/5">
-        <h2 class="font-display text-xl font-semibold text-ink">{t.about.pillarsTitle}</h2>
-        <ul class="mt-5 space-y-4">
-          {
-            t.values.items.map((item) => (
-              <li>
-                <p class="font-semibold text-burgundy">{item.title}</p>
-                <p class="mt-1 text-sm text-ink/70">{item.text}</p>
-              </li>
-            ))
-          }
-        </ul>
-        <div class="mt-8 flex flex-wrap items-center gap-4 border-t border-ink/10 pt-6">
-          <Image src={angusSeal} alt="Carne Angus Argentina" height={64} class="h-14 w-auto" />
-          <Image src={argentineBeef} alt="Argentine Beef" height={64} class="h-14 w-auto" />
+    <div class="container-page grid items-center gap-12 lg:grid-cols-2">
+      <div class="relative order-2 lg:order-1">
+        <div class="overflow-hidden rounded-3xl shadow-[var(--shadow-card)] ring-1 ring-ink/5">
+          <Image
+            src={butcher}
+            alt={es ? 'Mostrador de carne argentina de Delara' : "Delara's Argentine beef counter"}
+            width={800}
+            height={1000}
+            class="h-full w-full object-cover"
+          />
         </div>
-      </aside>
+        <div class="absolute -bottom-5 -right-4 hidden rounded-2xl bg-burgundy px-6 py-4 text-bone shadow-xl sm:block">
+          <p class="font-display text-2xl font-semibold">Sevilla</p>
+          <p class="text-xs uppercase tracking-wider text-bone/70">{es ? 'y alrededores' : '& surroundings'}</p>
+        </div>
+      </div>
+      <div class="order-1 lg:order-2">
+        <p class="text-xs font-semibold uppercase tracking-widest text-ember">{t.about.eyebrow}</p>
+        <h2 class="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl">
+          {es ? 'Nuestra historia' : 'Our story'}
+        </h2>
+        {t.about.body.map((p) => <p class="mt-5 text-lg leading-relaxed text-ink/80">{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Valores -->
+  <section class="bg-cream py-16 lg:py-24">
+    <div class="container-page">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="font-display text-3xl font-semibold text-ink sm:text-4xl">{t.about.pillarsTitle}</h2>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {
+          t.values.items.map((item, i) => (
+            <div class="relative rounded-2xl bg-white p-8 shadow-[var(--shadow-card)] ring-1 ring-ink/5">
+              <span class="font-display text-4xl font-semibold text-gold/70">0{i + 1}</span>
+              <h3 class="mt-3 font-display text-xl font-semibold text-ink">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink/70">{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificaciones (destacadas) -->
+  <section class="relative isolate overflow-hidden bg-ink py-20 text-bone lg:py-28">
+    <Image src={flatlay} alt="" aria-hidden="true" width={1280} height={853} class="absolute inset-0 -z-10 h-full w-full object-cover opacity-[0.06]" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-ink via-ink/95 to-charcoal"></div>
+
+    <div class="container-page">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-gold">{es ? 'Garantía de origen' : 'Guarantee of origin'}</p>
+        <h2 class="mt-4 font-display text-4xl font-semibold sm:text-5xl">{es ? 'Calidad certificada' : 'Certified quality'}</h2>
+        <p class="mt-4 text-lg text-bone/70">
+          {es
+            ? 'Trabajamos con carne avalada por los sellos de referencia de la industria cárnica argentina.'
+            : 'We work with beef backed by the reference seals of the Argentine meat industry.'}
+        </p>
+      </div>
+
+      <div class="mx-auto mt-14 grid max-w-4xl gap-8 md:grid-cols-2">
+        {
+          certs.map((c) => (
+            <div class="group flex flex-col items-center rounded-3xl border border-white/10 bg-white p-8 text-center shadow-xl transition-transform duration-300 hover:-translate-y-1.5">
+              <div class="flex h-44 items-center justify-center">
+                <Image src={c.img} alt={c.name} width={c.w} height={c.h} loading="eager" class="h-40 w-auto drop-shadow" />
+              </div>
+              <h3 class="mt-6 font-display text-2xl font-semibold text-ink">{c.name}</h3>
+              <p class="mt-3 max-w-sm text-sm leading-relaxed text-ink/70">{c.desc}</p>
+            </div>
+          ))
+        }
+      </div>
     </div>
   </section>
 
